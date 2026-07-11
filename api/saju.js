@@ -29,6 +29,30 @@ function sanitizeBonus(candidate, main) {
   return bonus;
 }
 
+async function saveSajuResult(record) {
+  const supabaseUrl = process.env.SUPABASE_URL;
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!supabaseUrl || !serviceKey) return;
+
+  try {
+    const insertRes = await fetch(`${supabaseUrl}/rest/v1/saju_results`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: serviceKey,
+        Authorization: `Bearer ${serviceKey}`,
+        Prefer: "return=minimal",
+      },
+      body: JSON.stringify(record),
+    });
+    if (!insertRes.ok) {
+      console.error("Supabase insert failed:", await insertRes.text());
+    }
+  } catch (err) {
+    console.error("Supabase insert error:", err);
+  }
+}
+
 module.exports = async (req, res) => {
   if (req.method !== "POST") {
     res.status(405).json({ error: "POST 요청만 지원합니다." });
@@ -95,13 +119,21 @@ module.exports = async (req, res) => {
 
     const numbers = sanitizeNumbers(parsed.numbers);
     const bonus = sanitizeBonus(parsed.bonus, numbers);
+    const analysis = typeof parsed.analysis === "string" ? parsed.analysis : "사주 분석 결과를 불러오지 못했습니다.";
+    const reason = typeof parsed.reason === "string" ? parsed.reason : "";
 
-    res.status(200).json({
-      analysis: typeof parsed.analysis === "string" ? parsed.analysis : "사주 분석 결과를 불러오지 못했습니다.",
-      reason: typeof parsed.reason === "string" ? parsed.reason : "",
+    await saveSajuResult({
+      birth_date: birthDate,
+      birth_time: birthTime,
+      calendar_type: calendarType === "lunar" ? "lunar" : "solar",
+      gender: gender === "male" ? "male" : "female",
+      analysis,
+      reason,
       numbers,
       bonus,
     });
+
+    res.status(200).json({ analysis, reason, numbers, bonus });
   } catch (err) {
     res.status(500).json({ error: "서버 오류가 발생했습니다.", detail: String(err) });
   }
