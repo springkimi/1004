@@ -26,6 +26,47 @@
     </div>
 
     <div id="results" class="results"></div>
+
+    <hr class="divider" />
+
+    <section class="saju-section">
+      <h2>🔮 사주로 번호 추천받기</h2>
+      <p class="subtitle">생년월일시를 입력하면 사주 기운에 맞는 번호를 추천해드려요</p>
+
+      <form id="sajuForm" class="saju-form">
+        <div class="field-row">
+          <label for="birthDate">생년월일</label>
+          <input type="date" id="birthDate" required />
+        </div>
+        <div class="field-row">
+          <label for="birthTime">태어난 시간</label>
+          <input type="time" id="birthTime" required />
+        </div>
+        <div class="field-row">
+          <label for="calendarType">양/음력</label>
+          <select id="calendarType">
+            <option value="solar">양력</option>
+            <option value="lunar">음력</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label for="gender">성별</label>
+          <select id="gender">
+            <option value="female">여자</option>
+            <option value="male">남자</option>
+          </select>
+        </div>
+        <button type="submit" id="sajuButton">사주 분석하고 번호 추천받기</button>
+      </form>
+
+      <p id="sajuError" class="saju-error" hidden></p>
+
+      <div id="sajuResult" class="saju-result" hidden>
+        <p id="sajuAnalysis" class="saju-analysis"></p>
+        <div id="sajuBalls" class="balls"></div>
+        <p id="sajuReason" class="saju-reason"></p>
+      </div>
+    </section>
   </div>
 
   <script src="script.js"></script>

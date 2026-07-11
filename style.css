@@ -44,9 +44,101 @@ body {
   border: 1px solid var(--hairline);
   border-radius: var(--rounded-lg);
   padding: var(--space-xl) var(--space-lg);
-  max-width: 480px;
+  max-width: 520px;
   width: 100%;
   text-align: center;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--hairline);
+  margin: var(--space-xl) 0;
+}
+
+h2 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.224px;
+  color: var(--ink);
+}
+
+.saju-section {
+  text-align: center;
+}
+
+.saju-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+.field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  text-align: left;
+}
+
+.field-row label {
+  font-family: var(--font-text);
+  font-size: 14px;
+  letter-spacing: -0.224px;
+  color: var(--ink-muted-80);
+}
+
+.field-row input,
+.field-row select {
+  padding: 8px 14px;
+  border-radius: var(--rounded-pill);
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  font-family: var(--font-text);
+  font-size: 14px;
+  letter-spacing: -0.224px;
+  color: var(--ink);
+}
+
+#sajuButton {
+  margin-top: var(--space-xs);
+  width: 100%;
+}
+
+.saju-error {
+  margin-top: var(--space-md);
+  color: #cc3333;
+  font-family: var(--font-text);
+  font-size: 14px;
+  letter-spacing: -0.224px;
+}
+
+.saju-result {
+  margin-top: var(--space-lg);
+  padding: var(--space-lg);
+  background: var(--canvas-parchment);
+  border-radius: var(--rounded-lg);
+}
+
+.saju-analysis {
+  margin: 0 0 var(--space-md);
+  font-family: var(--font-text);
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: -0.224px;
+  color: var(--ink);
+  text-align: left;
+}
+
+.saju-reason {
+  margin: var(--space-md) 0 0;
+  font-family: var(--font-text);
+  font-size: 13px;
+  letter-spacing: -0.224px;
+  color: var(--ink-muted-48);
+  text-align: left;
 }
 
 h1 {

@@ -55,8 +55,8 @@ function spinBall(el, finalNumber, { duration = 700, interval = 45, size = "", e
   });
 }
 
-async function animateMainDraw(set) {
-  const ballsEl = document.getElementById("balls");
+async function animateMainDraw(set, containerId = "balls") {
+  const ballsEl = document.getElementById(containerId);
   ballsEl.innerHTML = "";
 
   const mainEls = set.main.map(() => {
@@ -130,4 +130,56 @@ drawButton.addEventListener("click", async () => {
 
   drawButton.disabled = false;
   drawButton.textContent = "번호 추첨하기";
+});
+
+const sajuForm = document.getElementById("sajuForm");
+const sajuButton = document.getElementById("sajuButton");
+const sajuError = document.getElementById("sajuError");
+const sajuResult = document.getElementById("sajuResult");
+const sajuAnalysis = document.getElementById("sajuAnalysis");
+const sajuReason = document.getElementById("sajuReason");
+
+sajuForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const birthDate = document.getElementById("birthDate").value;
+  const birthTime = document.getElementById("birthTime").value;
+  const calendarType = document.getElementById("calendarType").value;
+  const gender = document.getElementById("gender").value;
+
+  sajuError.hidden = true;
+  sajuResult.hidden = true;
+  sajuButton.disabled = true;
+  sajuButton.textContent = "사주 분석 중...";
+
+  try {
+    const response = await fetch("/api/saju", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ birthDate, birthTime, calendarType, gender }),
+    });
+
+    let data;
+    try {
+      data = await response.json();
+    } catch {
+      throw new Error("서버 응답을 읽을 수 없습니다. Vercel에 배포된 환경에서만 이용할 수 있어요.");
+    }
+
+    if (!response.ok) {
+      throw new Error(data.error || "사주 분석에 실패했습니다.");
+    }
+
+    sajuAnalysis.textContent = data.analysis;
+    sajuReason.textContent = data.reason;
+    sajuResult.hidden = false;
+
+    await animateMainDraw({ main: data.numbers, bonus: data.bonus }, "sajuBalls");
+  } catch (err) {
+    sajuError.textContent = err.message || "사주 분석 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.";
+    sajuError.hidden = false;
+  } finally {
+    sajuButton.disabled = false;
+    sajuButton.textContent = "사주 분석하고 번호 추천받기";
+  }
 });
