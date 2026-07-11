@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>로또 번호 추첨기</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="card">
+    <h1>🎱 로또 번호 추첨기</h1>
+    <p class="subtitle">1 ~ 45 중 서로 다른 6개의 번호 + 보너스 번호를 뽑아드려요</p>
+
+    <div id="balls" class="balls"></div>
+
+    <div class="controls">
+      <label for="count">세트 수</label>
+      <select id="count">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+      </select>
+      <button id="draw">번호 추첨하기</button>
+    </div>
+
+    <div id="results" class="results"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
